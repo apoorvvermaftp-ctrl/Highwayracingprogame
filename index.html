@@ -1,510 +1,560 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="google-site-verification" content="jzpMowSXoLGKu-A-2vQBZgao7FVpxdSlIci5rds3VvQ" />
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Highway Racing Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Traffic Speed Challenge</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
+* {
+    box-sizing: border-box;
     margin: 0;
-    background: #101820;
-    color: white;
-    font-family: Arial;
-    text-align: center;
+    padding: 0;
 }
 
-h1 { color: #ffcc00; }
+body {
+    background: #101820;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 6px;
+}
+
+h2 {
+    margin: 8px 0;
+    font-size: 22px;
+}
 
 #dashboard {
+    width: min(450px, 100%);
+    margin: 8px auto;
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin: 12px;
+    justify-content: space-around;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 15px;
 }
 
 #game {
-    width: 450px;
-    height: 650px;
-    max-width: 100%;
-    background: #383838;
-    margin: auto;
     position: relative;
+    width: min(450px, 100%);
+    height: min(650px, 58vh);
+    min-height: 350px;
+    margin: 8px auto;
+    background: #383838;
+    border-left: 7px solid white;
+    border-right: 7px solid white;
     overflow: hidden;
-    border-left: 10px solid white;
-    border-right: 10px solid white;
+    border-radius: 5px;
 }
 
 .road-line {
     position: absolute;
-    width: 7px;
-    height: 75px;
+    width: 5px;
+    height: 65px;
     background: white;
+    opacity: .85;
 }
 
-.lane1 { left: 145px; }
-.lane2 { left: 295px; }
+.lane1 { left: 33.33%; }
+.lane2 { left: 66.66%; }
 
 .car, .enemy {
     position: absolute;
-    width: 90px;
-    height: 125px;
+    width: 20%;
+    height: 19%;
+    min-height: 75px;
+    max-height: 125px;
     border: 4px solid #111;
-    border-radius: 14px;
+    border-radius: 13px;
 }
 
 .car {
-    background: linear-gradient(90deg,#050505,#383838,#050505);
-    bottom: 35px;
-    left: 180px;
-    box-shadow: 0 0 15px #777;
+    bottom: 5%;
+    left: 40%;
+    background: linear-gradient(90deg,#050505,#333,#050505);
+    box-shadow: 0 0 10px #000;
     z-index: 5;
 }
 
 .enemy {
-    top: -150px;
-    z-index: 4;
+    top: -140px;
+    background: red;
 }
 
 .car::before, .enemy::before {
     content: "";
     position: absolute;
-    width: 60px;
-    height: 35px;
-    left: 11px;
-    top: 15px;
+    width: 68%;
+    height: 28%;
+    left: 16%;
+    top: 12%;
     background: #a9e8ff;
-    border: 2px solid #222;
+    border: 2px solid #111;
     border-radius: 7px;
 }
 
 .car::after, .enemy::after {
     content: "";
     position: absolute;
-    width: 60px;
-    height: 25px;
-    left: 11px;
-    bottom: 12px;
+    width: 65%;
+    height: 17%;
+    left: 17%;
+    bottom: 9%;
     background: #222;
     border-radius: 5px;
 }
 
-button {
-    padding: 13px 17px;
-    margin: 5px;
+/* EXACTLY TWO ROWS, THREE BUTTONS PER ROW */
+
+#controls {
+    width: min(450px, 100%);
+    margin: 12px auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 55px 55px;
+    gap: 8px;
+}
+
+.control {
+    width: 100%;
     border: none;
-    border-radius: 9px;
+    border-radius: 12px;
+    font-size: 14px;
     font-weight: bold;
-    background: #ffcc00;
-    cursor: pointer;
+    color: white;
+    background: #263746;
+    box-shadow: 0 4px 0 #111;
     touch-action: none;
     user-select: none;
 }
 
-#speed {
-    color: #00ff99;
+.control:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #111;
+}
+
+#left {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#gas {
+    grid-column: 2;
+    grid-row: 1;
+    background: #159447;
+}
+
+#right {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+#start {
+    grid-column: 1;
+    grid-row: 2;
+    background: #1768b5;
+}
+
+#brake {
+    grid-column: 2;
+    grid-row: 2;
+    background: #b52b2b;
+}
+
+#nitro {
+    grid-column: 3;
+    grid-row: 2;
+    background: #bd7200;
+}
+
+#restart {
+    display: none;
+    margin: 8px auto;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 10px;
+    color: white;
     font-weight: bold;
+    font-size: 17px;
+    background: #159447;
 }
 
-#message {
-    color: yellow;
-}
+@media (max-width: 500px) {
+    body {
+        padding: 4px;
+    }
 
-.mobile-controls {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin: 12px;
-}
+    h2 {
+        font-size: 19px;
+    }
 
-.mobile-controls button {
-    min-width: 75px;
+    #game {
+        width: min(100%, 450px);
+        height: min(58vh, 650px);
+        min-height: 350px;
+    }
+
+    #controls {
+        gap: 7px;
+        grid-template-rows: 52px 52px;
+    }
+
+    .control {
+        font-size: 12px;
+    }
 }
 </style>
-
 </head>
 
 <body>
 
-<h1>🏎 HIGHWAY RACING PRO</h1>
+<h2>🏎️ Traffic Speed Challenge</h2>
 
 <div id="dashboard">
-    <span id="score">Score: 0</span>
-    <span id="speed">Speed: 0 km/h</span>
-    <span>Traffic: AI CONTROLLED</span>
+    <div>Speed: <span id="speed">0</span> km/h</div>
+    <div>Score: <span id="score">0</span></div>
 </div>
 
 <div id="game">
-    <div class="road-line lane1"></div>
-    <div class="road-line lane2"></div>
     <div class="car" id="player"></div>
 </div>
 
-<div>
-    <button onclick="startGame()">START GAME</button>
-    <button onclick="restartGame()">RESTART</button>
+<div id="controls">
+    <button class="control" id="left">⬅ LEFT</button>
+    <button class="control" id="gas">⬆ GAS</button>
+    <button class="control" id="right">RIGHT ➡</button>
+
+    <button class="control" id="start">START</button>
+    <button class="control" id="brake">⬇ BRAKE</button>
+    <button class="control" id="nitro">⚡ NITRO</button>
 </div>
 
-<div class="mobile-controls">
-    <button id="left">◀ LEFT</button>
-    <button id="accelerate">▲ GAS</button>
-    <button id="brake">▼ BRAKE</button>
-    <button id="right">RIGHT ▶</button>
-    <button id="nitro">NITRO</button>
-</div>
-
-<p id="message">Press START GAME!</p>
+<button id="restart">🔄 RESTART GAME</button>
 
 <script>
-
 const game = document.getElementById("game");
 const player = document.getElementById("player");
 
-const CAR_WIDTH = 90;
-const CAR_HEIGHT = 125;
-const SAFE_DISTANCE = 150;
-
-const lanes = [30, 180, 330];
+const speedText = document.getElementById("speed");
+const scoreText = document.getElementById("score");
 
 const colors = [
-    "#087cff", "#00cc66", "#ff9900",
-    "#cc33ff", "#eeeeee", "#ff3333",
-    "#00dddd", "#ffcc00"
+    "#e53935",
+    "#2196f3",
+    "#ffca28",
+    "#43a047",
+    "#9c27b0",
+    "#ff7043"
 ];
 
-let carX = 180;
+let enemies = [];
 let speed = 0;
 let score = 0;
+let carX = 0;
 
-let playing = false;
-let enemies = [];
-let roadLines = [];
-
+let gameRunning = false;
 let lastTime = 0;
 let spawnTimer = 0;
-let animation;
+let nitroTime = 0;
 
-let nitro = false;
-let nitroEnd = 0;
-let keys = {};
+const SAFE_DISTANCE = 150;
 
-// Road markings
-document.querySelectorAll(".road-line").forEach((line, i) => {
-    roadLines.push({
-        element: line,
-        y: i * 100
-    });
-});
+const keys = {
+    gas: false,
+    brake: false,
+    left: false,
+    right: false,
+    nitro: false
+};
 
-// Keyboard controls
-document.addEventListener("keydown", e => {
+function lanePositions() {
+    const w = game.clientWidth;
+    const cw = player.offsetWidth;
 
-    keys[e.key] = true;
-
-    if ([
-        "ArrowUp", "ArrowDown",
-        "ArrowLeft", "ArrowRight", " "
-    ].includes(e.key)) {
-        e.preventDefault();
-    }
-
-    if (e.key.toLowerCase() === "n" && playing) {
-        activateNitro();
-    }
-});
-
-document.addEventListener("keyup", e => {
-    keys[e.key] = false;
-});
-
-// Mobile controls
-function bindButton(id, key) {
-
-    const button = document.getElementById(id);
-
-    button.addEventListener("pointerdown", e => {
-        e.preventDefault();
-        keys[key] = true;
-        button.setPointerCapture(e.pointerId);
-    });
-
-    function release() {
-        keys[key] = false;
-    }
-
-    button.addEventListener("pointerup", release);
-    button.addEventListener("pointercancel", release);
-    button.addEventListener("lostpointercapture", release);
+    return [
+        w * 0.08,
+        (w - cw) / 2,
+        w * 0.92 - cw
+    ];
 }
 
-bindButton("left", "ArrowLeft");
-bindButton("right", "ArrowRight");
-bindButton("accelerate", "ArrowUp");
-bindButton("brake", "ArrowDown");
+function setPlayerPosition() {
+    const maxX = game.clientWidth - player.offsetWidth;
+    carX = Math.max(0, Math.min(maxX, carX));
+    player.style.left = carX + "px";
+}
 
-document.getElementById("nitro").addEventListener("pointerdown", e => {
-    e.preventDefault();
-    if (playing) activateNitro();
-});
+function createRoad() {
+    document.querySelectorAll(".road-line").forEach(e => e.remove());
 
-function activateNitro() {
-    if (!nitro) {
-        nitro = true;
-        nitroEnd = performance.now() + 3000;
+    for (let i = 0; i < 12; i++) {
+        for (let lane = 1; lane <= 2; lane++) {
+            const line = document.createElement("div");
+            line.className = "road-line lane" + lane;
+            line.style.top = (i * 75 - 75) + "px";
+            game.appendChild(line);
+        }
     }
 }
 
-// Start game
+function createEnemy() {
+    const positions = lanePositions();
+    const lane = Math.floor(Math.random() * 3);
+
+    if (enemies.some(e =>
+        e.lane === lane &&
+        e.y < SAFE_DISTANCE
+    )) {
+        return;
+    }
+
+    const el = document.createElement("div");
+    el.className = "enemy";
+    el.style.background =
+        colors[Math.floor(Math.random() * colors.length)];
+
+    game.appendChild(el);
+
+    const enemy = {
+        el: el,
+        x: positions[lane],
+        y: -140,
+        lane: lane,
+        speed: 1.5 + Math.random() * 7
+    };
+
+    enemies.push(enemy);
+    el.style.left = enemy.x + "px";
+}
+
+function moveTraffic(dt, actualSpeed) {
+    const groups = [[], [], []];
+
+    enemies.forEach(e => groups[e.lane].push(e));
+
+    groups.forEach(group => {
+        group.sort((a, b) => a.y - b.y);
+
+        group.forEach((e, i) => {
+            let relativeSpeed = actualSpeed / 18 - e.speed;
+
+            let nextY = e.y +
+                Math.max(-2.5, Math.min(12, relativeSpeed)) * dt;
+
+            if (i > 0) {
+                const front = group[i - 1];
+                nextY = Math.max(
+                    nextY,
+                    front.y + SAFE_DISTANCE
+                );
+            }
+
+            e.y = nextY;
+            e.el.style.top = e.y + "px";
+        });
+    });
+
+    enemies = enemies.filter(e => {
+        if (e.y > game.clientHeight + 10) {
+            e.el.remove();
+            score += 10;
+            scoreText.textContent = score;
+            return false;
+        }
+
+        if (e.y < -250) {
+            e.el.remove();
+            return false;
+        }
+
+        return true;
+    });
+}
+
+function checkCollision() {
+    const p = player.getBoundingClientRect();
+
+    for (const e of enemies) {
+        const r = e.el.getBoundingClientRect();
+
+        if (
+            p.left + 8 < r.right - 8 &&
+            p.right - 8 > r.left + 8 &&
+            p.top + 8 < r.bottom - 8 &&
+            p.bottom - 8 > r.top + 8
+        ) {
+            endGame();
+            return;
+        }
+    }
+}
+
+function endGame() {
+    gameRunning = false;
+
+    Object.keys(keys).forEach(k => keys[k] = false);
+
+    document.getElementById("restart").style.display = "block";
+    document.getElementById("start").style.display = "block";
+    document.getElementById("start").textContent = "GAME OVER";
+}
+
 function startGame() {
-
-    if (playing) return;
-
-    enemies.forEach(e => e.element.remove());
+    enemies.forEach(e => e.el.remove());
     enemies = [];
 
-    carX = 180;
     speed = 0;
     score = 0;
     spawnTimer = 0;
-    lastTime = 0;
-    nitro = false;
-    keys = {};
+    nitroTime = 0;
 
-    player.style.left = carX + "px";
+    gameRunning = true;
 
-    roadLines.forEach((line, i) => {
-        line.y = i * 100;
-        line.element.style.top = line.y + "px";
-    });
+    Object.keys(keys).forEach(k => keys[k] = false);
 
-    playing = true;
+    scoreText.textContent = "0";
+    speedText.textContent = "0";
 
-    document.getElementById("message").innerText =
-        "RACE STARTED!";
+    document.getElementById("restart").style.display = "none";
+    document.getElementById("start").style.display = "none";
 
-    cancelAnimationFrame(animation);
-    animation = requestAnimationFrame(update);
+    carX = (game.clientWidth - player.offsetWidth) / 2;
+    setPlayerPosition();
+
+    lastTime = performance.now();
+    requestAnimationFrame(loop);
 }
 
-function restartGame() {
-    playing = false;
-    cancelAnimationFrame(animation);
-    startGame();
-}
+function loop(now) {
+    if (!gameRunning) return;
 
-// Check safe spawning
-function canSpawn(lane) {
+    const dt = Math.min((now - lastTime) / 16.67, 2);
+    lastTime = now;
 
-    return !enemies.some(enemy => {
-        return enemy.x === lane &&
-        Math.abs(enemy.y - (-150)) < SAFE_DISTANCE;
-    });
-}
-
-// Create traffic
-function createEnemy() {
-
-    let available = lanes.filter(canSpawn);
-
-    if (available.length === 0) return;
-
-    let lane = available[
-        Math.floor(Math.random() * available.length)
-    ];
-
-    let enemy = document.createElement("div");
-
-    enemy.className = "enemy";
-
-    enemy.style.background =
-        colors[Math.floor(Math.random() * colors.length)];
-
-    enemy.style.left = lane + "px";
-
-    game.appendChild(enemy);
-
-    enemies.push({
-        element: enemy,
-        x: lane,
-        y: -150,
-
-        // Every car has a different speed
-        speed: 1.5 + Math.random() * 7
-    });
-}
-
-// IMPORTANT: Traffic AI collision prevention
-function moveTraffic(dt, actualSpeed) {
-
-    // Calculate each car's desired position
-    enemies.forEach(enemy => {
-
-        let relativeSpeed =
-            actualSpeed / 18 - enemy.speed;
-
-        relativeSpeed = Math.max(
-            -2.5,
-            Math.min(12, relativeSpeed)
-        );
-
-        enemy.nextY =
-            enemy.y + relativeSpeed * dt;
-    });
-
-    // Separate traffic by lane
-    lanes.forEach(lane => {
-
-        let laneCars = enemies
-            .filter(e => e.x === lane)
-            .sort((a, b) => a.y - b.y);
-
-        // Process from front car to rear car
-        for (let i = 0; i < laneCars.length; i++) {
-
-            let current = laneCars[i];
-
-            if (i > 0) {
-
-                let front = laneCars[i - 1];
-
-                // Minimum safe distance
-                let minimumY = front.nextY + SAFE_DISTANCE;
-
-                // Slow down if approaching another vehicle
-                if (current.nextY < minimumY) {
-                    current.nextY = minimumY;
-                }
-            }
-
-            current.y = current.nextY;
-            current.element.style.top = current.y + "px";
-        }
-    });
-}
-
-// Main game loop
-function update(time) {
-
-    if (!playing) return;
-
-    if (!lastTime) lastTime = time;
-
-    let dt = Math.min((time - lastTime) / 16.67, 2);
-    lastTime = time;
-
-    // Smooth acceleration
-    if (keys["ArrowUp"]) {
+    if (keys.gas) {
         speed += 0.65 * dt;
     } else {
-        // Automatic deceleration
         speed -= 0.22 * dt;
     }
 
-    // Braking
-    if (keys["ArrowDown"]) {
+    if (keys.brake) {
         speed -= 1.1 * dt;
     }
 
     speed = Math.max(0, Math.min(200, speed));
 
-    // Nitro
-    let actualSpeed = speed;
-
-    if (nitro && time < nitroEnd) {
-        actualSpeed = Math.min(250, speed + 50);
+    if (keys.nitro) {
+        nitroTime = 180;
     } else {
-        nitro = false;
+        nitroTime = Math.max(0, nitroTime - dt);
     }
 
-    // Player steering
-    let steering = (2 + speed / 45) * dt;
+    const actualSpeed = nitroTime > 0
+        ? Math.min(250, speed + 50)
+        : speed;
 
-    if (keys["ArrowLeft"]) carX -= steering;
-    if (keys["ArrowRight"]) carX += steering;
+    speedText.textContent = Math.round(actualSpeed);
 
-    carX = Math.max(5, Math.min(355, carX));
+    const steer = (2 + speed / 45) * dt;
 
-    player.style.left = carX + "px";
+    if (keys.left) carX -= steer;
+    if (keys.right) carX += steer;
 
-    // Road animation
-    let roadMovement = (actualSpeed / 12 + 1) * dt;
+    setPlayerPosition();
 
-    roadLines.forEach(line => {
+    const roadSpeed = actualSpeed / 18 * dt;
 
-        line.y += roadMovement;
+    document.querySelectorAll(".road-line").forEach(line => {
+        let y = parseFloat(line.style.top);
+        y += roadSpeed;
 
-        if (line.y > 650) line.y = -75;
+        if (y > game.clientHeight) {
+            y -= 900;
+        }
 
-        line.element.style.top = line.y + "px";
+        line.style.top = y + "px";
     });
 
-    // Traffic generation
     spawnTimer += dt * 16.67;
 
-    let spawnDelay = Math.max(
-        450,
-        850 - actualSpeed * 1.2
-    );
-
-    if (spawnTimer >= spawnDelay) {
+    if (spawnTimer > Math.max(450, 850 - actualSpeed * 1.2)) {
         createEnemy();
         spawnTimer = 0;
     }
 
-    // Move traffic with collision avoidance
     moveTraffic(dt, actualSpeed);
+    checkCollision();
 
-    // Check player collisions and remove passed cars
-    for (let i = enemies.length - 1; i >= 0; i--) {
-
-        let enemy = enemies[i];
-
-        if (
-            enemy.y + CAR_HEIGHT > 490 &&
-            enemy.y < 610 &&
-            enemy.x < carX + CAR_WIDTH - 5 &&
-            enemy.x + CAR_WIDTH - 5 > carX
-        ) {
-            gameOver();
-            return;
-        }
-
-        if (enemy.y > 660) {
-
-            enemy.element.remove();
-            enemies.splice(i, 1);
-
-            score += 10;
-        }
+    if (gameRunning) {
+        requestAnimationFrame(loop);
     }
-
-    document.getElementById("score").innerText =
-        "Score: " + score;
-
-    document.getElementById("speed").innerText =
-        "Speed: " + Math.round(actualSpeed) + " km/h";
-
-    animation = requestAnimationFrame(update);
 }
 
-// Game over
-function gameOver() {
+function bindButton(id, key) {
+    const btn = document.getElementById(id);
 
-    playing = false;
-    cancelAnimationFrame(animation);
+    btn.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        keys[key] = true;
+        btn.setPointerCapture(e.pointerId);
+    });
 
-    keys = {};
+    const release = e => {
+        e.preventDefault();
+        keys[key] = false;
+    };
 
-    document.getElementById("message").innerText =
-        "GAME OVER! FINAL SCORE: " + score;
+    btn.addEventListener("pointerup", release);
+    btn.addEventListener("pointercancel", release);
+
+    btn.addEventListener("lostpointercapture", () => {
+        keys[key] = false;
+    });
 }
 
+bindButton("gas", "gas");
+bindButton("brake", "brake");
+bindButton("left", "left");
+bindButton("right", "right");
+bindButton("nitro", "nitro");
+
+document.getElementById("start").addEventListener("click", startGame);
+document.getElementById("restart").addEventListener("click", startGame);
+
+document.addEventListener("keydown", e => {
+    if (e.key === "ArrowUp") keys.gas = true;
+    if (e.key === "ArrowDown") keys.brake = true;
+    if (e.key === "ArrowLeft") keys.left = true;
+    if (e.key === "ArrowRight") keys.right = true;
+    if (e.code === "Space") keys.nitro = true;
+});
+
+document.addEventListener("keyup", e => {
+    if (e.key === "ArrowUp") keys.gas = false;
+    if (e.key === "ArrowDown") keys.brake = false;
+    if (e.key === "ArrowLeft") keys.left = false;
+    if (e.key === "ArrowRight") keys.right = false;
+    if (e.code === "Space") keys.nitro = false;
+});
+
+window.addEventListener("resize", () => {
+    const positions = lanePositions();
+
+    enemies.forEach(e => {
+        e.x = positions[e.lane];
+        e.el.style.left = e.x + "px";
+    });
+
+    setPlayerPosition();
+});
+
+createRoad();
+
+carX = (game.clientWidth - player.offsetWidth) / 2;
+setPlayerPosition();
 </script>
 
 </body>

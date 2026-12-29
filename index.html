@@ -176,7 +176,7 @@ canvas{display:block;width:100%;height:100%}
 </header>
 
 <div class="dashboard">
- <div class="info"><small>SPEED</small><strong id="speed">30 km/h</strong></div>
+ <div class="info"><small>SPEED</small><strong id="speed">0 km/h</strong></div>
  <div class="info"><small>SCORE</small><strong id="score">0</strong></div>
  <div class="info"><small>BEST</small><strong id="best">0</strong></div>
 </div>
@@ -212,7 +212,7 @@ const bestText=document.getElementById("best");
 const message=document.getElementById("message");
 const restartButton=document.getElementById("restart");
 
-let speed=0,score=0,best=0,running=false;
+let speed=30,score=0,best=0,running=false;
 let playerX=450;
 let enemies=[];
 let spawnTimer=0;
@@ -422,7 +422,7 @@ function update(dt){
  if(keys.brake)speed-=100*dt;
  if(keys.nitro)speed+=160*dt;
 
- speed=Math.max(0,Math.min(300,speed));
+ speed=Math.max(0,Math.min(500,speed));
 
  roadOffset=(roadOffset+(speed/300)*850*dt)%110;
 

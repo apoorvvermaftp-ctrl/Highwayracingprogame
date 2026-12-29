@@ -416,7 +416,7 @@ function update(dt){
  if(!running)return;
 
  // Faster acceleration
- if(keys.gas)speed+=130*dt;
+ if(keys.gas)speed+=150*dt;
  else speed-=27*dt;
 
  if(keys.brake)speed-=100*dt;
@@ -424,7 +424,7 @@ function update(dt){
 
  speed=Math.max(0,Math.min(500,speed));
 
- roadOffset=(roadOffset+(speed/300)*850*dt)%110;
+ roadOffset=(roadOffset+(speed/500)*850*dt)%110;
 
  if(keys.left)playerX-=430*dt;
  if(keys.right)playerX+=430*dt;
@@ -461,7 +461,7 @@ function startGame(){
  message.style.display="none";
  restartButton.style.display="none";
 
- speedText.textContent="0 km/h";
+ speedText.textContent="30 km/h";
  scoreText.textContent="0";
 }
 

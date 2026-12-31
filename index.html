@@ -2,168 +2,163 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-5G0Y9E3FD1');
-</script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HIGHWAY RACING</title>
-<link rel="icon" type="image/png" href="logo.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic Speed Challenge</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-html,body{
- width:100%;
- height:100%;
- overflow:hidden;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
- height:100dvh;
- background:#07111f;
- color:white;
- font-family:Arial,sans-serif;
- padding:6px;
- display:grid;
- grid-template-rows:auto auto minmax(0,1fr) auto;
- gap:6px;
- --content-width:min(96vw,900px,calc(100dvh - 205px));
+body {
+    font-family: Arial, sans-serif;
+    background: #080b12;
+    color: white;
+    min-height: 100vh;
 }
 
-header{text-align:center;padding:3px}
-header h1{color:#00d9ff;font-size:clamp(17px,3vw,29px);letter-spacing:2px}
-header p{color:#9eb4ca;font-size:10px;margin-top:3px}
-
-.dashboard,.controls,.game-area{
- width:var(--content-width);
- margin-left:auto;
- margin-right:auto;
+header {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    border-bottom: 1px solid #252b38;
 }
 
-.dashboard{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:5px;
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
-.info{
- background:#12243a;
- border:1px solid #244563;
- border-radius:8px;
- padding:5px;
- text-align:center;
+.logo span {
+    color: #ff3434;
 }
 
-.info small{display:block;color:#9eb4ca;font-size:10px}
-.info strong{color:#00d9ff;font-size:clamp(13px,2.5vw,21px)}
-
-.game-slot{
- min-height:0;
- min-width:0;
- display:flex;
- align-items:center;
- justify-content:center;
- overflow:hidden;
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
 }
 
-.game-area{
- position:relative;
- width:var(--content-width);
- height:var(--content-width);
- max-width:100%;
- max-height:100%;
- flex:0 1 auto;
- aspect-ratio:1/1;
- overflow:hidden;
- border:2px solid #00cfff;
- border-radius:10px;
- background:#333;
- box-shadow:0 0 18px #00cfff44;
+.hero {
+    text-align: center;
+    padding: 65px 15px 35px;
 }
 
-canvas{display:block;width:100%;height:100%}
-
-.message{
- position:absolute;
- inset:0;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- background:#0009;
- text-align:center;
- pointer-events:none;
- padding:12px;
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 900;
+    text-transform: uppercase;
 }
 
-.message h2{
- color:#00e5ff;
- font-size:clamp(22px,5vw,48px);
- text-shadow:0 0 15px #00e5ff;
+.hero h1 span {
+    color: #ff3434;
 }
 
-.message p{margin-top:8px;font-size:clamp(11px,2vw,16px)}
-
-.restart{
- display:none;
- position:absolute;
- left:50%;
- top:60%;
- transform:translate(-50%,-50%);
- background:#00cfff;
- color:#00111c;
- border:0;
- border-radius:8px;
- padding:10px 22px;
- font-size:15px;
- font-weight:bold;
- z-index:5;
+.hero p {
+    color: #aeb6c5;
+    margin-top: 15px;
+    font-size: 16px;
 }
 
-.controls{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- grid-template-rows:repeat(2,38px);
- gap:5px;
+.games {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 35px 7% 65px;
 }
 
-.control{
- border:1px solid #00cfff;
- background:#122b43;
- color:white;
- border-radius:8px;
- min-width:0;
- font-size:clamp(10px,2vw,15px);
- font-weight:bold;
- touch-action:none;
- user-select:none;
+.game-card {
+    position: relative;
+    width: 460px;
+    min-height: 340px;
+    border-radius: 15px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    border: 1px solid #303746;
+    transition: 0.3s;
 }
 
-.control:active{filter:brightness(1.4)}
-.gas{background:#087b45}
-.brake{background:#a32a32}
-.nitro{background:#a45b08}
-.start{background:#0874a5}
-
-@media(max-height:600px){
- body{--content-width:min(96vw,900px,calc(100dvh - 165px));}
- header h1{font-size:16px}
- header p{display:none}
- .info{padding:3px}
- .controls{grid-template-rows:repeat(2,30px)}
- body{gap:3px}
+.race {
+    background-image:
+    linear-gradient(0deg, #05070df5, transparent 90%),
+    url("race.jpg");
 }
 
-@media(max-width:400px){
- body{padding:3px}
- .controls{gap:3px}
- .control{font-size:10px}
+.simulator {
+    background-image:
+    linear-gradient(0deg, #05070df5, transparent 90%),
+    url("simulator.jpg");
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: #ff3434;
+}
+
+.card-content {
+    padding: 30px;
+    width: 100%;
+}
+
+.card-content h2 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: #c2c8d2;
+    margin-bottom: 22px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 30px;
+    background: #ff3434;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    color: #111;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    color: #7e8797;
+    border-top: 1px solid #252b38;
+    font-size: 13px;
+}
+
+@media(max-width: 850px) {
+    .games {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .game-card {
+        width: 100%;
+        max-width: 460px;
+        min-height: 280px;
+    }
+
+    nav a {
+        margin-left: 10px;
+    }
 }
 </style>
 </head>
@@ -171,376 +166,41 @@ canvas{display:block;width:100%;height:100%}
 <body>
 
 <header>
-<h1>HIGHWAY RACING 3D</h1>
-<p>RACE • AVOID TRAFFIC • MAKE SCORE 5000</p>
+    <div class="logo">TRAFFIC <span>SPEED</span></div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+    </nav>
 </header>
 
-<div class="dashboard">
- <div class="info"><small>SPEED</small><strong id="speed">0 km/h</strong></div>
- <div class="info"><small>SCORE</small><strong id="score">0</strong></div>
- <div class="info"><small>BEST</small><strong id="best">0</strong></div>
-</div>
-
-<div class="game-slot">
- <div class="game-area">
-  <canvas id="game" width="900" height="900"></canvas>
-  <div class="message" id="message">
-   <h2>HIGHWAY RACING</h2>
-   <p>Press START and GAS to begin</p>
-  </div>
-  <button class="restart" id="restart">RESTART</button>
- </div>
-</div>
-
-<div class="controls">
- <button class="control" id="left">◀ LEFT</button>
- <button class="control gas" id="gas">▲ RUN</button>
- <button class="control" id="right">RIGHT ▶</button>
- <button class="control start" id="start">START</button>
- <button class="control brake" id="brake">▼ BRAKE</button>
- <button class="control nitro" id="nitro">⚡ NITRO</button>
-</div>
-
-<script>
-const canvas=document.getElementById("game");
-const ctx=canvas.getContext("2d");
-const W=900,H=900;
-
-const speedText=document.getElementById("speed");
-const scoreText=document.getElementById("score");
-const bestText=document.getElementById("best");
-const message=document.getElementById("message");
-const restartButton=document.getElementById("restart");
-
-let speed=30,score=0,best=0,running=false;
-let playerX=450;
-let enemies=[];
-let spawnTimer=0;
-let roadOffset=0;
-let lastTime=0;
-
-const playerY=690;
-const playerWidth=100;
-const playerHeight=190;
-const enemyWidth=94;
-const enemyHeight=175;
-
-const road={left:225,right:675,width:450};
-const lanes=[300,450,600];
-
-const keys={
- left:false,right:false,gas:false,brake:false,nitro:false
-};
-
-function roundedRect(x,y,w,h,r,color){
- ctx.fillStyle=color;
- ctx.beginPath();
- ctx.roundRect(x,y,w,h,r);
- ctx.fill();
-}
-
-function drawBackground(){
- ctx.fillStyle="#367b35";
- ctx.fillRect(0,0,W,H);
-
- ctx.fillStyle="#438d3d";
- for(let i=0;i<25;i++){
-  let x=(i*137)%W;
-  let y=(i*97+performance.now()*.03)%H;
-  ctx.fillRect(x,y,4,10);
- }
-
- ctx.fillStyle="#34383d";
- ctx.fillRect(road.left,0,road.width,H);
-
- ctx.fillStyle="#eee";
- ctx.fillRect(road.left,0,9,H);
- ctx.fillRect(road.right-9,0,9,H);
-
- ctx.fillStyle="#777";
- ctx.fillRect(road.left+9,0,7,H);
- ctx.fillRect(road.right-16,0,7,H);
-
- ctx.fillStyle="#fff";
- for(let y=-110+roadOffset;y<H;y+=110){
-  ctx.fillRect(372,y,7,55);
-  ctx.fillRect(522,y,7,55);
- }
-}
-
-function drawCar(x,y,w,h,color,isPlayer=false){
- ctx.save();
-
- // All cars face the same direction
- ctx.translate(x,y);
-
- 
-
- // Wheels
- roundedRect(-w*.53,h*.19,w*.18,h*.25,7,"#08090b");
- roundedRect(w*.35,h*.19,w*.18,h*.25,7,"#08090b");
- roundedRect(-w*.53,h*.65,w*.18,h*.25,7,"#08090b");
- roundedRect(w*.35,h*.65,w*.18,h*.25,7,"#08090b");
-
- // Body
- let gradient=ctx.createLinearGradient(-w/2,0,w/2,0);
- gradient.addColorStop(0,"#111");
- gradient.addColorStop(.25,color);
- gradient.addColorStop(.7,color);
- gradient.addColorStop(1,"#111");
-
- ctx.fillStyle=gradient;
- ctx.beginPath();
- ctx.moveTo(-w*.31,h*.96);
- ctx.quadraticCurveTo(-w*.48,h*.91,-w*.47,h*.72);
- ctx.lineTo(-w*.43,h*.18);
- ctx.quadraticCurveTo(-w*.40,h*.02,-w*.23,0);
- ctx.lineTo(w*.23,0);
- ctx.quadraticCurveTo(w*.40,h*.02,w*.43,h*.18);
- ctx.lineTo(w*.47,h*.72);
- ctx.quadraticCurveTo(w*.48,h*.91,w*.31,h*.96);
- ctx.closePath();
- ctx.fill();
-
- roundedRect(-w*.34,h*.06,w*.68,h*.22,12,color);
-
- // Front windscreen
- ctx.fillStyle="#102c40";
- ctx.beginPath();
- ctx.moveTo(-w*.34,h*.31);
- ctx.lineTo(-w*.27,h*.17);
- ctx.lineTo(w*.27,h*.17);
- ctx.lineTo(w*.34,h*.31);
- ctx.lineTo(w*.30,h*.43);
- ctx.lineTo(-w*.30,h*.43);
- ctx.closePath();
- ctx.fill();
-
- roundedRect(-w*.32,h*.42,w*.64,h*.24,10,color);
-
- ctx.fillStyle="#102c40";
- ctx.beginPath();
- ctx.moveTo(-w*.29,h*.69);
- ctx.lineTo(w*.29,h*.69);
- ctx.lineTo(w*.35,h*.82);
- ctx.lineTo(-w*.35,h*.82);
- ctx.closePath();
- ctx.fill();
-
- roundedRect(-w*.34,h*.91,w*.68,h*.055,5,"#111");
-
- // Headlights and rear lights
- ctx.fillStyle=isPlayer?"#faffc2":"#faffc2";
- roundedRect(-w*.38,h*.05,w*.20,h*.045,5,ctx.fillStyle);
- roundedRect(w*.18,h*.05,w*.20,h*.045,5,ctx.fillStyle);
-
- ctx.fillStyle="#ff2929";
- roundedRect(-w*.37,h*.87,w*.19,h*.045,4,ctx.fillStyle);
- roundedRect(w*.18,h*.87,w*.19,h*.045,4,ctx.fillStyle);
-
- roundedRect(-w*.52,h*.27,w*.13,h*.09,5,color);
- roundedRect(w*.39,h*.27,w*.13,h*.09,5,color);
-
- ctx.restore();
-}
-
-function drawTraffic(){
- enemies.forEach(e=>drawCar(e.x,e.y,enemyWidth,enemyHeight,e.color,false));
-}
-
-function drawPlayer(){
- drawCar(playerX,playerY,playerWidth,playerHeight,"#080b10",true);
-}
-
-function spawnEnemy(){
- let available=lanes.filter(lane=>
-  !enemies.some(e=>e.lane===lane&&e.y<240)
- );
-
- if(!available.length)return;
-
- let lane=available[Math.floor(Math.random()*available.length)];
- const colors=["#e53935","#1976d2","#f5c400","#eeeeee","#8e44ad","#13a36c"];
-
- enemies.push({
-  x:lane,lane,y:-enemyHeight-20,
-  speed:.8+Math.random()*.5,
-  color:colors[Math.floor(Math.random()*colors.length)],
-  passed:false
- });
-}
-
-function checkCollision(e){
- const pL=playerX-playerWidth*.34;
- const pR=playerX+playerWidth*.34;
- const pT=playerY+playerHeight*.12;
- const pB=playerY+playerHeight*.88;
-
- const eL=e.x-enemyWidth*.34;
- const eR=e.x+enemyWidth*.34;
- const eT=e.y+enemyHeight*.12;
- const eB=e.y+enemyHeight*.88;
-
- return pL<eR&&pR>eL&&pT<eB&&pB>eT;
-}
-
-function updateTraffic(dt){
- spawnTimer+=dt;
-
- if(spawnTimer>1.15){
-  spawnEnemy();
-  spawnTimer=0;
- }
-
- for(const e of enemies){
-
-  // Traffic moves down the screen relative to the player's view.
-  // The cars themselves face the same direction as the player's car.
-  e.y+=(230+speed*1.5*e.speed)*dt;
-
-  if(checkCollision(e)){
-   endGame();
-   return;
-  }
-
-  if(!e.passed&&e.y>H){
-   e.passed=true;
-   score+=10;
-  }
- }
-
- enemies=enemies.filter(e=>e.y<H+250);
-}
-
-function update(dt){
- if(!running)return;
-
- // Faster acceleration
- if(keys.gas)speed+=150*dt;
- else speed-=27*dt;
-
- if(keys.brake)speed-=100*dt;
- if(keys.nitro)speed+=160*dt;
-
- speed=Math.max(0,Math.min(500,speed));
-
- roadOffset=(roadOffset+(speed/500)*850*dt)%110;
-
- if(keys.left)playerX-=430*dt;
- if(keys.right)playerX+=430*dt;
-
- playerX=Math.max(290,Math.min(610,playerX));
-
- updateTraffic(dt);
-
- speedText.textContent=Math.round(speed)+" km/h";
- scoreText.textContent=score;
- bestText.textContent=best;
-}
-
-function draw(){
- drawBackground();
- drawTraffic();
- drawPlayer();
-}
-
-function resetKeys(){
- Object.keys(keys).forEach(k=>keys[k]=false);
-}
-
-function startGame(){
- resetKeys();
- speed=0;
- score=0;
- playerX=450;
- enemies=[];
- spawnTimer=0;
- roadOffset=0;
- running=true;
-
- message.style.display="none";
- restartButton.style.display="none";
-
- speedText.textContent="30 km/h";
- scoreText.textContent="0";
-}
-
-function endGame(){
- if(!running)return;
-
- running=false;
- resetKeys();
-
- best=Math.max(best,score);
- bestText.textContent=best;
-
- message.style.display="flex";
- message.innerHTML="<h2>GAME OVER</h2><p>Your Score: "+score+"</p>";
- restartButton.style.display="block";
-}
-
-function bindHold(id,key){
- const button=document.getElementById(id);
-
- button.addEventListener("pointerdown",e=>{
-  e.preventDefault();
-  if(!running)return;
-  keys[key]=true;
-  button.setPointerCapture(e.pointerId);
- });
-
- function release(){keys[key]=false}
-
- button.addEventListener("pointerup",release);
- button.addEventListener("pointercancel",release);
- button.addEventListener("lostpointercapture",release);
-}
-
-bindHold("left","left");
-bindHold("right","right");
-bindHold("gas","gas");
-bindHold("brake","brake");
-bindHold("nitro","nitro");
-
-document.getElementById("start").addEventListener("click",startGame);
-restartButton.addEventListener("click",startGame);
-
-document.addEventListener("keydown",e=>{
- if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")keys.left=true;
- if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")keys.right=true;
- if(e.key==="ArrowUp"||e.key.toLowerCase()==="w")keys.gas=true;
- if(e.key==="ArrowDown"||e.key.toLowerCase()==="s")keys.brake=true;
-
- if(e.code==="Space"){
-  e.preventDefault();
-  keys.nitro=true;
- }
-
- if(e.key==="Enter"&&!running)startGame();
-});
-
-document.addEventListener("keyup",e=>{
- if(e.key==="ArrowLeft"||e.key.toLowerCase()==="a")keys.left=false;
- if(e.key==="ArrowRight"||e.key.toLowerCase()==="d")keys.right=false;
- if(e.key==="ArrowUp"||e.key.toLowerCase()==="w")keys.gas=false;
- if(e.key==="ArrowDown"||e.key.toLowerCase()==="s")keys.brake=false;
- if(e.code==="Space")keys.nitro=false;
-});
-
-window.addEventListener("blur",resetKeys);
-
-function loop(time){
- let dt=Math.min((time-lastTime)/1000||0,.04);
- lastTime=time;
-
- update(dt);
- draw();
-
- requestAnimationFrame(loop);
-}
-
-requestAnimationFrame(loop);
-</script>
+<section class="hero">
+    <h1>CHOOSE YOUR <span>MODE</span></h1>
+    <p>Experience the road. Feel the speed. Take control.</p>
+</section>
+
+<section class="games">
+
+    <div class="game-card race">
+        <div class="card-content">
+            <h2>RACE</h2>
+            <p>Challenge the road and test your driving skills.</p>
+            <a href="race.html" class="btn">PLAY RACE →</a>
+        </div>
+    </div>
+
+    <div class="game-card simulator">
+        <div class="card-content">
+            <h2>SIMULATOR</h2>
+            <p>Experience realistic driving on the open road.</p>
+            <a href="simulator.html" class="btn">PLAY SIMULATOR →</a>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Traffic Speed Challenge. All Rights Reserved.
+</footer>
 
 </body>
 </html>
